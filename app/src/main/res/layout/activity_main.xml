@@ -4,6 +4,48 @@
     android:layout_height="match_parent"
     android:background="@color/pure_black">
 
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="28dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="28dp"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:id="@+id/dateTimeText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:contentDescription="Current date and time"
+            android:textColor="@color/text_secondary"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/wifiButton"
+            style="@style/LauncherTopButton"
+            android:text="Wi-Fi" />
+
+        <TextView
+            android:id="@+id/bluetoothButton"
+            style="@style/LauncherTopButton"
+            android:text="Bluetooth" />
+
+        <TextView
+            android:id="@+id/inputButton"
+            style="@style/LauncherTopButton"
+            android:text="Input" />
+
+        <TextView
+            android:id="@+id/settingsButton"
+            style="@style/LauncherTopButton"
+            android:text="Settings" />
+    </LinearLayout>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/appGrid"
         android:layout_width="match_parent"
@@ -12,7 +54,7 @@
         android:focusable="false"
         android:overScrollMode="never"
         android:paddingStart="@dimen/grid_horizontal_padding"
-        android:paddingTop="@dimen/grid_vertical_padding"
+        android:paddingTop="66dp"
         android:paddingEnd="@dimen/grid_horizontal_padding"
         android:paddingBottom="@dimen/grid_vertical_padding"
         android:scrollbars="none" />

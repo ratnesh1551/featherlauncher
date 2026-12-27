@@ -9,4 +9,19 @@
         <item name="android:windowShowWallpaper">false</item>
         <item name="android:windowDisablePreview">false</item>
     </style>
+
+    <style name="LauncherTopButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:background">@drawable/bg_app_tile</item>
+        <item name="android:textColor">@color/text_default</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:nextFocusDown">@id/appGrid</item>
+    </style>
 </resources>

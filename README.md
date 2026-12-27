@@ -84,3 +84,15 @@ chmod +x scripts/*.sh
 ## Build without installing Android Studio (GitHub Actions)
 
 This repository includes `.github/workflows/build-apk.yml`. Upload the project to a GitHub repository, open the **Actions** tab, select **Build Minimal TV Launcher APK**, and choose **Run workflow**. When the workflow completes, download the `MinimalTvLauncher-debug-apk` artifact. The debug APK is signed with the standard debug key and is intended for testing/sideloading, not Play Store distribution.
+
+
+## Home screen controls added
+
+The home screen now includes a compact top bar with:
+- Live local date and time.
+- A separate Wi-Fi launcher menu that opens Android's compact Internet panel.
+- A separate Bluetooth launcher menu that opens Android's compact Bluetooth panel.
+- An Input menu with HDMI, AV and Live TV choices that hands off to the TV's system input selector.
+- A visible Settings button for the existing launcher options.
+
+Android 10 and later restrict ordinary third-party apps from silently toggling Wi-Fi or Bluetooth. The launcher therefore opens the supported system quick-control panels for the actual connection changes. Direct HDMI/AV source switching is vendor-specific; the Input menu opens the TV input selector rather than claiming to switch a source directly.

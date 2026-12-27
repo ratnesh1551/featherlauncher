@@ -5,11 +5,16 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.view.KeyEvent
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
@@ -43,6 +48,16 @@ class MainActivity : ComponentActivity() {
 
     private lateinit var recyclerView: RecyclerView
     private lateinit var emptyView: TextView
+    private lateinit var dateTimeText: TextView
+    private val clockHandler = Handler(Looper.getMainLooper())
+    private val clockUpdate = object : Runnable {
+        override fun run() {
+            if (::dateTimeText.isInitialized) {
+                dateTimeText.text = SimpleDateFormat("EEE, dd MMM  •  hh:mm a", Locale.getDefault()).format(Date())
+            }
+            clockHandler.postDelayed(this, CLOCK_REFRESH_MS)
+        }
+    }
     private lateinit var gridLayoutManager: GridLayoutManager
     private lateinit var adapter: AppGridAdapter
     private lateinit var packageChangeReceiver: PackageChangeReceiver
@@ -57,6 +72,13 @@ class MainActivity : ComponentActivity() {
 
         recyclerView = findViewById(R.id.appGrid)
         emptyView = findViewById(R.id.emptyStateText)
+        dateTimeText = findViewById(R.id.dateTimeText)
+        findViewById<TextView>(R.id.settingsButton).setOnClickListener { showLauncherOptionsDialog() }
+        findViewById<TextView>(R.id.inputButton).setOnClickListener { showInputSelectionDialog() }
+        findViewById<TextView>(R.id.wifiButton).setOnClickListener { showConnectivityPanel(isBluetooth = false) }
+        findViewById<TextView>(R.id.bluetoothButton).setOnClickListener { showConnectivityPanel(isBluetooth = true) }
+        clockHandler.removeCallbacks(clockUpdate)
+        clockUpdate.run()
 
         activeColumnCount = resolveSpanCount(appContainer.preferences.columnCountOverride)
         gridLayoutManager = GridLayoutManager(this, activeColumnCount)
@@ -140,6 +162,7 @@ class MainActivity : ComponentActivity() {
         } catch (_: IllegalArgumentException) {
             // Receiver was already unregistered
         }
+        clockHandler.removeCallbacks(clockUpdate)
         recyclerView.adapter = null
         super.onDestroy()
     }
@@ -324,7 +347,68 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /**
+     * Opens Android's compact system connectivity panel. Android 10+ restricts
+     * ordinary apps from silently toggling Wi-Fi/Bluetooth, so the system panel
+     * performs the actual changes with the user's confirmation.
+     */
+    private fun showConnectivityPanel(isBluetooth: Boolean) {
+        val action = if (isBluetooth) {
+            Settings.Panel.ACTION_BLUETOOTH
+        } else {
+            Settings.Panel.ACTION_INTERNET_CONNECTIVITY
+        }
+        val title = if (isBluetooth) R.string.bluetooth_panel_title else R.string.wifi_panel_title
+        val message = if (isBluetooth) R.string.bluetooth_panel_message else R.string.wifi_panel_message
+        AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle(title)
+            .setMessage(message)
+            .setPositiveButton(R.string.open_quick_controls) { _, _ ->
+                try {
+                    startActivity(Intent(action))
+                } catch (_: RuntimeException) {
+                    AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                        .setTitle(title)
+                        .setMessage(R.string.connectivity_panel_unavailable)
+                        .setPositiveButton(R.string.option_open_system_settings) { _, _ -> openSystemSettings() }
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show()
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    /**
+     * Source switching is vendor-controlled on Android TV. Show the requested
+     * source choices, then hand off to the Xiaomi/Android TV input selector;
+     * third-party launchers cannot reliably switch HDMI tuners directly.
+     */
+    private fun showInputSelectionDialog() {
+        val inputs = arrayOf(
+            getString(R.string.input_hdmi_1),
+            getString(R.string.input_hdmi_2),
+            getString(R.string.input_hdmi_3),
+            getString(R.string.input_av),
+            getString(R.string.input_live_tv),
+            getString(R.string.input_open_tv_menu)
+        )
+        AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle(R.string.input_selection_title)
+            .setItems(inputs) { _, _ -> openTvInputSettings() }
+            .show()
+    }
+
+    private fun openTvInputSettings() {
+        try {
+            startActivity(Intent(Settings.ACTION_TV_INPUT_SETTINGS))
+        } catch (_: RuntimeException) {
+            Toast.makeText(this, R.string.input_settings_unavailable, Toast.LENGTH_SHORT).show()
+        }
+    }
+
     companion object {
+        private const val CLOCK_REFRESH_MS = 30_000L
         private const val DEFAULT_COLUMNS = 5
         private const val MIN_COLUMNS = 4
         private const val MAX_COLUMNS = 6

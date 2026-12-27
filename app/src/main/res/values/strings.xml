@@ -13,4 +13,19 @@
     <string name="option_columns_fixed">Grid columns: %1$d</string>
     <string name="option_open_system_settings">Android system settings</string>
     <string name="option_refresh_apps">Refresh installed apps</string>
+
+    <string name="wifi_panel_title">Wi-Fi</string>
+    <string name="wifi_panel_message">Open the compact Wi-Fi controls to view the connection and choose a network.</string>
+    <string name="bluetooth_panel_message">Open the compact Bluetooth controls to manage Bluetooth and connected devices.</string>
+    <string name="open_quick_controls">Open quick controls</string>
+    <string name="bluetooth_panel_title">Bluetooth</string>
+    <string name="connectivity_panel_unavailable">This TV does not provide the compact control panel. You can manage this feature in Android system settings.</string>
+    <string name="input_selection_title">Select TV input</string>
+    <string name="input_hdmi_1">HDMI 1</string>
+    <string name="input_hdmi_2">HDMI 2</string>
+    <string name="input_hdmi_3">HDMI 3</string>
+    <string name="input_av">AV</string>
+    <string name="input_live_tv">Live TV</string>
+    <string name="input_open_tv_menu">Open TV input menu</string>
+    <string name="input_settings_unavailable">TV input settings are not available on this device.</string>
 </resources>
