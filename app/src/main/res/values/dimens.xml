@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Standard 5% TV overscan safe margins for 1920x1080 xhdpi (960dp x 540dp) -->
+    <dimen name="grid_horizontal_padding">48dp</dimen>
+    <dimen name="grid_vertical_padding">28dp</dimen>
+    <dimen name="grid_item_spacing">14dp</dimen>
+
+    <dimen name="tile_min_height">118dp</dimen>
+    <dimen name="tile_inner_padding">14dp</dimen>
+    <dimen name="tile_corner_radius">8dp</dimen>
+    <dimen name="tile_icon_size">56dp</dimen>
+    <dimen name="tile_label_margin_top">10dp</dimen>
+    <dimen name="tile_label_text_size">13sp</dimen>
+</resources>

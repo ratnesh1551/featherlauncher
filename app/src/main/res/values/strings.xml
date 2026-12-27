@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Minimal TV</string>
+    <string name="empty_apps_message">No launchable applications found.</string>
+    <string name="error_app_unavailable">Application cannot be opened.</string>
+    <string name="error_app_permission">Permission denied while opening application.</string>
+    <string name="menu_open_app">Open</string>
+    <string name="menu_app_info">App info</string>
+    <string name="menu_launcher_options">Launcher options</string>
+    <string name="option_mobile_apps_on">Sideloaded mobile apps: Included</string>
+    <string name="option_mobile_apps_off">Sideloaded mobile apps: TV apps only</string>
+    <string name="option_columns_auto">Grid columns: Auto (%1$d)</string>
+    <string name="option_columns_fixed">Grid columns: %1$d</string>
+    <string name="option_open_system_settings">Android system settings</string>
+    <string name="option_refresh_apps">Refresh installed apps</string>
+</resources>

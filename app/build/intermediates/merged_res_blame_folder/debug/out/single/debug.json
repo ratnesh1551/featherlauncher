@@ -1,0 +1,34 @@
+[
+    {
+        "merged": "com.minimaltv.launcher.app-merged_res-10:/color_app_label_selector.xml.flat",
+        "source": "com.minimaltv.launcher.app-main-12:/color/app_label_selector.xml"
+    },
+    {
+        "merged": "com.minimaltv.launcher.app-merged_res-10:/drawable_tv_banner.xml.flat",
+        "source": "com.minimaltv.launcher.app-main-12:/drawable/tv_banner.xml"
+    },
+    {
+        "merged": "com.minimaltv.launcher.app-merged_res-10:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.minimaltv.launcher.app-main-12:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.minimaltv.launcher.app-merged_res-10:/layout_activity_main.xml.flat",
+        "source": "com.minimaltv.launcher.app-main-12:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.minimaltv.launcher.app-merged_res-10:/drawable_bg_app_tile.xml.flat",
+        "source": "com.minimaltv.launcher.app-main-12:/drawable/bg_app_tile.xml"
+    },
+    {
+        "merged": "com.minimaltv.launcher.app-merged_res-10:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.minimaltv.launcher.app-main-12:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.minimaltv.launcher.app-merged_res-10:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.minimaltv.launcher.app-main-12:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.minimaltv.launcher.app-merged_res-10:/layout_item_app_tile.xml.flat",
+        "source": "com.minimaltv.launcher.app-main-12:/layout/item_app_tile.xml"
+    }
+]

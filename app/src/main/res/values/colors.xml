@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pure_black">#000000</color>
+    <color name="tile_focused_fill">#141414</color>
+    <color name="tile_pressed_fill">#242424</color>
+    <color name="focus_border">#FFFFFF</color>
+    <color name="text_default">#BDBDBD</color>
+    <color name="text_focused">#FFFFFF</color>
+    <color name="text_secondary">#8A8A8A</color>
+</resources>
